@@ -128,3 +128,11 @@ Bundle `0.3.11` / workflow `1.1.8` / bugfix `1.0.3` was reread before
 publication. The later changes require the exact structured `intent-validation`
 type and repair its evaluator wiring; they do not change the fix, evidence, or
 limitations.
+
+### Bundle 0.3.16 final policy audit
+
+Bundle `0.3.16` / workflow `1.1.11` / bugfix `1.0.3` was reread after the
+intent-boundary and worker-settlement hardening. The explicit December outcome
+is unchanged by rejecting the proposed cause, so proceeding with the reproduced
+label correction remains autonomous rather than an empty confirmation gate.
+No product file or validation evidence changed.

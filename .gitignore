@@ -44,6 +44,7 @@ composer.lock
 # Ignore copied/generated protobuf files
 /src/accounting/src/protos/
 /src/cart/src/protos/
+/src/order-insights/src/protos/
 /src/fraud-detection/src/main/proto
 /src/payment/demo.proto
 /src/shipping/proto/

@@ -57,6 +57,34 @@ CREATE TABLE accounting.orderitem (
 -- Accounting Service: grant permission to schema
 GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA accounting TO astronomy_user;
 
+-- Fork-only Order Insights service: a least-privilege projection that never
+-- stores the PII fields present on the shared orders topic.
+CREATE USER order_insights_user WITH PASSWORD 'order_insights_password';
+CREATE SCHEMA order_insights AUTHORIZATION order_insights_user;
+SET ROLE order_insights_user;
+
+CREATE TABLE order_insights."order" (
+    order_id TEXT PRIMARY KEY,
+    status TEXT NOT NULL,
+    enrichment_attempts INT NOT NULL DEFAULT 0,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE order_insights.order_item (
+    order_id TEXT NOT NULL,
+    product_id TEXT NOT NULL,
+    quantity INT NOT NULL,
+    item_cost_currency_code TEXT NOT NULL,
+    item_cost_units BIGINT NOT NULL,
+    item_cost_nanos INT NOT NULL,
+    product_name TEXT,
+    categories TEXT[] NOT NULL DEFAULT '{}',
+    PRIMARY KEY (order_id, product_id),
+    FOREIGN KEY (order_id) REFERENCES order_insights."order"(order_id) ON DELETE CASCADE
+);
+
+RESET ROLE;
+
 -- Product Catalog Service: create a schema
 CREATE SCHEMA catalog;
 GRANT USAGE ON SCHEMA catalog TO astronomy_user;

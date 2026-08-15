@@ -42,6 +42,50 @@ services:
         max-size: "5m"
         max-file: "2"
 
+  # Fork-only Order Insights service. It consumes the existing orders topic and
+  # persists a privacy-filtered projection for the frontend.
+  order-insights:
+    image: ${IMAGE_NAME}:${DEMO_VERSION}-order-insights
+    container_name: order-insights
+    build:
+      context: ./
+      dockerfile: ${ORDER_INSIGHTS_DOCKERFILE}
+      cache_from:
+        - ${IMAGE_NAME}:${IMAGE_VERSION}-order-insights
+    deploy:
+      resources:
+        limits:
+          memory: 160M
+    restart: unless-stopped
+    ports:
+      - "${ORDER_INSIGHTS_PORT}"
+    environment:
+      - KAFKA_ADDR
+      - KAFKA_TOPIC
+      - ORDER_INSIGHTS_PORT
+      - PRODUCT_CATALOG_ADDR
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://${OTEL_COLLECTOR_HOST}:${OTEL_COLLECTOR_PORT_HTTP}
+      - OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+      - OTEL_RESOURCE_ATTRIBUTES=${OTEL_RESOURCE_ATTRIBUTES},service.criticality=low
+      - OTEL_SERVICE_NAME=order-insights
+      - OTEL_DOTNET_AUTO_TRACES_ADDITIONAL_SOURCES=OrderInsights
+      - DB_CONNECTION_STRING=Host=${POSTGRES_HOST};Username=order_insights_user;Password=${ORDER_INSIGHTS_DB_PASSWORD};Database=astronomy_db
+      - ASPNETCORE_URLS=http://*:${ORDER_INSIGHTS_PORT}
+    depends_on:
+      astronomy-db:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      product-catalog:
+        condition: service_started
+      otel-collector:
+        condition: service_started
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+
   # Fraud Detection service (Kafka consumer)
   fraud-detection:
     image: ${IMAGE_NAME}:${DEMO_VERSION}-fraud-detection
@@ -131,6 +175,13 @@ services:
     depends_on:
       kafka:
         condition: service_healthy
+
+  frontend:
+    environment:
+      - ORDER_INSIGHTS_ADDR
+    depends_on:
+      order-insights:
+        condition: service_started
 
   # Patch otel-collector to add Kafka metrics receiver
   otel-collector:

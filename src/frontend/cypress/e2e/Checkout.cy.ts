@@ -9,6 +9,10 @@ describe('Checkout Flow', () => {
     cy.intercept('POST', '/api/cart*').as('addToCart');
     cy.intercept('GET', '/api/cart*').as('getCart');
     cy.intercept('POST', '/api/checkout*').as('placeOrder');
+    cy.intercept('GET', '/api/order-insights/*', {
+      statusCode: 200,
+      body: { status: 'ready', itemCount: 2, categories: ['telescopes'] },
+    }).as('getOrderInsights');
   });
 
   beforeEach(() => {
@@ -49,6 +53,11 @@ describe('Checkout Flow', () => {
 
     cy.location('href').should('match', /\/checkout/);
     getElementByField(CypressFields.CheckoutItem).should('have.length', 2);
+    cy.wait('@getOrderInsights');
+    getElementByField(CypressFields.OrderInsights)
+      .should('be.visible')
+      .and('contain', '2 items')
+      .and('contain', 'telescopes');
   });
 });
 

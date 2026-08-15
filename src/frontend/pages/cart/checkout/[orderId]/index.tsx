@@ -9,6 +9,7 @@ import { useMemo } from 'react';
 import Ad from '../../../../components/Ad';
 import Button from '../../../../components/Button';
 import Layout from '../../../../components/Layout';
+import OrderInsights from '../../../../components/OrderInsights';
 import ProductPrice from '../../../../components/ProductPrice';
 import Recommendations from '../../../../components/Recommendations';
 import AdProvider from '../../../../providers/Ad.provider';
@@ -108,6 +109,8 @@ const Checkout: NextPage = () => {
                 </S.TotalRow>
               </S.OrderSummary>
             </S.ItemsSection>
+
+            <OrderInsights orderId={orderId} />
 
             <S.ButtonContainer>
               <Link href="/">

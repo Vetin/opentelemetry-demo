@@ -11,6 +11,7 @@ export enum CypressFields {
   CartItemCount = 'cart-item-count',
   CheckoutPlaceOrder = 'checkout-place-order',
   CheckoutItem = 'checkout-item',
+  OrderInsights = 'order-insights',
   CurrencySwitcher = 'currency-switcher',
   SessionId = 'session-id',
   ProductCard = 'product-card',

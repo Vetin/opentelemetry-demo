@@ -23,6 +23,7 @@ export const Container = styled.div`
     grid-template-areas:
       "left right"
       "items items"
+      "insights insights"
       "button button";
     gap: 40px;
   }

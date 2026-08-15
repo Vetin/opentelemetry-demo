@@ -66,6 +66,7 @@ gen_proto_ts() {
 }
 
 gen_proto_dotnet accounting
+gen_proto_dotnet order-insights
 # gen_proto_java ad
 gen_proto_dotnet cart
 gen_proto_go checkout

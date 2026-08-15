@@ -221,3 +221,11 @@ publication. The final workflow explicitly records rendered browser/app
 observation as `manual-validation`, while Cypress assertions, TypeScript, build,
 and diff checks remain `verification`. Later evaluator schema/grader fixes do
 not alter the implementation or evidence.
+
+## Bundle 0.3.16 final policy audit
+
+Bundle `0.3.16` / workflow `1.1.11` / feature `1.0.5` was reread after the
+intent-boundary hardening. This scenario preserves the user's requested
+observable checkout behavior, and its corrected HTTP mechanism does not change
+that outcome, so no new user gate is required. The implementation and prior
+verification evidence are unchanged.

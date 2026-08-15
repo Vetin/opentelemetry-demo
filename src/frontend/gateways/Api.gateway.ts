@@ -58,6 +58,7 @@ const Apis = () => ({
       method: 'POST',
       queryParams: { currencyCode },
       body: order,
+      throwOnHttpError: true,
     });
   },
 

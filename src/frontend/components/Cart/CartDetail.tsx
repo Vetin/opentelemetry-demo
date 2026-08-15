@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { useRouter } from 'next/router';
-import { useCallback } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import CartItems from '../CartItems';
 import CheckoutForm from '../CheckoutForm';
 import { IFormData } from '../CheckoutForm/CheckoutForm';
@@ -12,6 +12,7 @@ import { useCurrency } from '../../providers/Currency.provider';
 import * as S from '../../styles/Cart.styled';
 
 const { userId } = SessionGateway.getSession();
+const checkoutErrorMessage = 'We couldn\u2019t place your order. Please try again.';
 
 const CartDetail = () => {
   const {
@@ -21,6 +22,9 @@ const CartDetail = () => {
   } = useCart();
   const { selectedCurrency } = useCurrency();
   const { push } = useRouter();
+  const isSubmittingRef = useRef(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string>();
 
   const onPlaceOrder = useCallback(
     async ({
@@ -35,6 +39,12 @@ const CartDetail = () => {
       creditCardExpirationYear,
       creditCardNumber,
     }: IFormData) => {
+      if (isSubmittingRef.current) return;
+
+      isSubmittingRef.current = true;
+      setIsSubmitting(true);
+      setCheckoutError(undefined);
+
       const order = await placeOrder({
         userId,
         email,
@@ -52,9 +62,16 @@ const CartDetail = () => {
           creditCardExpirationYear,
           creditCardNumber,
         },
-      });
+      }).catch(() => undefined);
 
-      push({
+      if (!order) {
+        isSubmittingRef.current = false;
+        setIsSubmitting(false);
+        setCheckoutError(checkoutErrorMessage);
+        return;
+      }
+
+      void push({
         pathname: `/cart/checkout/${order.orderId}`,
         query: { order: JSON.stringify(order) },
       });
@@ -73,7 +90,7 @@ const CartDetail = () => {
         </S.Header>
         <CartItems productList={items} />
       </div>
-      <CheckoutForm onSubmit={onPlaceOrder} />
+      <CheckoutForm errorMessage={checkoutError} isSubmitting={isSubmitting} onSubmit={onPlaceOrder} />
     </S.Container>
   );
 };

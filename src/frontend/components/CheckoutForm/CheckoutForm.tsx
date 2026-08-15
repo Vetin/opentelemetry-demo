@@ -24,10 +24,12 @@ export interface IFormData {
 }
 
 interface IProps {
-  onSubmit(formData: IFormData): void;
+  errorMessage?: string;
+  isSubmitting: boolean;
+  onSubmit(formData: IFormData): void | Promise<void>;
 }
 
-const CheckoutForm = ({ onSubmit }: IProps) => {
+const CheckoutForm = ({ errorMessage, isSubmitting, onSubmit }: IProps) => {
   const [
     {
       email,
@@ -64,6 +66,7 @@ const CheckoutForm = ({ onSubmit }: IProps) => {
 
   return (
     <S.CheckoutForm
+      aria-busy={isSubmitting}
       onSubmit={(event: { preventDefault: () => void; }) => {
         event.preventDefault();
         onSubmit({
@@ -189,11 +192,15 @@ const CheckoutForm = ({ onSubmit }: IProps) => {
         />
       </S.CardRow>
 
+      {errorMessage && <S.ErrorMessage role="alert">{errorMessage}</S.ErrorMessage>}
+
       <S.SubmitContainer>
         <Link href="/">
           <S.CartButton $type="secondary">Continue Shopping</S.CartButton>
         </Link>
-        <S.CartButton data-cy={CypressFields.CheckoutPlaceOrder} type="submit">Place Order</S.CartButton>
+        <S.CartButton data-cy={CypressFields.CheckoutPlaceOrder} disabled={isSubmitting} type="submit">
+          {isSubmitting ? 'Placing Order\u2026' : 'Place Order'}
+        </S.CartButton>
       </S.SubmitContainer>
     </S.CheckoutForm>
   );

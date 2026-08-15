@@ -23,6 +23,15 @@ export const CardRow = styled.div`
   gap: 5%;
 `;
 
+export const ErrorMessage = styled.p`
+  color: ${({ theme }) => theme.colors.textGray};
+  background-color: ${({ theme }) => theme.colors.backgroundGray};
+  border: 1px solid ${({ theme }) => theme.colors.otelRed};
+  border-radius: 10px;
+  margin: 0;
+  padding: 16px;
+`;
+
 export const SubmitContainer = styled.div`
   display: flex;
   justify-content: center;
@@ -42,6 +51,11 @@ export const CartButton = styled(Button)`
   padding: 16px 35px;
   font-weight: ${({ theme }) => theme.fonts.regular};
   width: 100%;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
 
   ${({ theme }) => theme.breakpoints.desktop} {
     width: inherit;

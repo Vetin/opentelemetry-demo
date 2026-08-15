@@ -7,6 +7,8 @@ the release.
 
 ## Unreleased
 
+* [frontend] Keep cart and checkout details available after an order failure,
+  prevent duplicate submissions, and allow the shopper to retry.
 * [react-native-app] Fix `SessionGateway.setSessionValue` to await `getSession()`,
   preventing stored session corruption and loss of `userId`
   ([#3765](https://github.com/open-telemetry/opentelemetry-demo/issues/3765))

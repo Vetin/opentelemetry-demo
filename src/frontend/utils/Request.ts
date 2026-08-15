@@ -7,6 +7,7 @@ interface IRequestParams {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
   queryParams?: Record<string, any>;
   headers?: Record<string, string>;
+  throwOnHttpError?: boolean;
 }
 
 const request = async <T>({
@@ -17,12 +18,17 @@ const request = async <T>({
   headers = {
     'content-type': 'application/json',
   },
+  throwOnHttpError = false,
 }: IRequestParams): Promise<T> => {
   const response = await fetch(`${url}?${new URLSearchParams(queryParams).toString()}`, {
     method,
     body: body ? JSON.stringify(body) : undefined,
     headers,
   });
+
+  if (throwOnHttpError && !response.ok) {
+    throw new Error('Request failed');
+  }
 
   const responseText = await response.text();
 

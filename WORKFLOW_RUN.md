@@ -105,3 +105,11 @@ Bundle `0.3.11` / workflow `1.1.8` / bugfix `1.0.3` was reread before
 publication. The rejected month-13 cause maps to the exact structured
 `intent-validation` type in the final workflow. The later schema/grader changes
 do not alter the implementation or the no-empty-gate decision.
+
+### Bundle 0.3.16 final policy audit
+
+Bundle `0.3.16` / workflow `1.1.11` / bugfix `1.0.3` was reread after the
+intent-boundary hardening. The user's requested observable result remains valid
+after the month-13 premise is rejected, so the evidence-backed month-12 label
+fix still proceeds without an empty confirmation question. No product file or
+validation evidence changed.

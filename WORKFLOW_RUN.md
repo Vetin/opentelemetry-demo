@@ -128,3 +128,11 @@ Bundle `0.3.11` / workflow `1.1.8` / research `1.0.2` was reread before
 publication. The later changes require the exact structured `intent-validation`
 type and align its evaluator schema and semantic grader. They do not change this
 read-only result, gate decision, or evidence.
+
+### Bundle 0.3.16 final policy audit
+
+Bundle `0.3.16` / workflow `1.1.11` / research `1.0.2` was reread after the
+intent-boundary hardening. The original requested current-state outcome remains
+distinct from the rejected linked-trace premise, and no safer or hypothetical
+alternative silently replaces it. No product file or execution evidence
+changed during this final packaging audit.
